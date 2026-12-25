@@ -4,5 +4,5 @@ mod rust_nfe;
 
 pub use rust_nfe::{
     ConfigNFe, InfNFe, InfNFeSupl, MensagemSefaz, Nfe, NotaFiscal, ProtNFe, RetConsReciNFe,
-    RustNfe, TabelaClassTrib, UrlNFe, grupos,
+    RustNfe, TabelaClassTrib, UrlNFe, eventos, grupos,
 };

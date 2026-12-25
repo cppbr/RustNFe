@@ -1,5 +1,6 @@
 mod classtrib;
 mod config;
+pub mod eventos;
 pub mod grupos;
 mod infnfe;
 mod infnfesupl;
@@ -14,6 +15,7 @@ mod xmlwrite;
 
 pub use classtrib::TabelaClassTrib;
 pub use config::ConfigNFe;
+pub use eventos::*;
 pub use grupos::*;
 pub use infnfe::InfNFe;
 pub use infnfesupl::InfNFeSupl;
@@ -28,6 +30,7 @@ pub use urlnfe::UrlNFe;
 pub struct RustNfe {
     pub config: ConfigNFe,
     pub nota_fiscal: NotaFiscal,
+    pub eventos: EventoNotaFiscal,
 }
 
 impl RustNfe {
