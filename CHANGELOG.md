@@ -13,7 +13,7 @@ As versões seguem [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - `Container<T>` para manter um rascunho e uma coleção de itens confirmados.
 - Modelo completo da NF-e e da NFC-e no leiaute 4.00, com os grupos da Reforma Tributária.
 - Enums e conversões da NF-e, com os eventos aceitos pela CppNFe.
-- `ConfigNFe`, com pastas de arquivos, serviços web, proxy e certificado A1 (PFX).
+- `ConfigNFe`, com pastas de arquivos, serviços web, proxy e certificado A1 (PFX, inclusive em BER e com RC2-40).
 - `TabelaClassTrib`, que valida os grupos do IBS e da CBS pela tabela cClassTrib.
 - `UrlNFe`, com os endereços por UF, contingência e consulta do QR Code.
 - Geração e leitura do XML da nota, com o QR Code da NFC-e.

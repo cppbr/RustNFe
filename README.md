@@ -2,7 +2,7 @@
 
 **Um projeto experimental de Nota Fiscal Eletrônica em Rust, inspirado no CppNFe.**
 
-> **Experimental.** A biblioteca gera, assina, valida e envia NF-e e NFC-e, mas o envio à SEFAZ ainda não foi testado. Não use em produção.
+> **Experimental.** A biblioteca gera, assina, valida e envia NF-e e NFC-e, e já autorizou uma NF-e e uma NFC-e em homologação. Os eventos, a inutilização e a distribuição de DF-e ainda não foram testados na SEFAZ. Não use em produção.
 
 ## Sobre o projeto
 
