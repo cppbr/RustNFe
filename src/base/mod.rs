@@ -1,4 +1,5 @@
 pub(crate) mod assinatura;
+mod ber;
 pub mod certificado;
 pub mod config;
 pub mod container;

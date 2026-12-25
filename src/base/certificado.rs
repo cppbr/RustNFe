@@ -5,6 +5,7 @@
 
 use std::{fmt, fs};
 
+use super::ber::pfx_para_der;
 use base64::prelude::{BASE64_STANDARD, Engine};
 use p12_keystore::{KeyStore, Pkcs12ImportPolicy};
 use rsa::{PrivateKey, pkcs8::DecodePrivateKey};
@@ -104,7 +105,10 @@ impl Certificado {
         }
         let pfx = fs::read(&self.caminho)
             .map_err(|erro| format!("Erro ao abrir o certificado: {erro}"))?;
-        let repositorio = KeyStore::from_pkcs12(&pfx, &self.senha, Pkcs12ImportPolicy::Relaxed)
+        let abrir =
+            |pfx: &[u8]| KeyStore::from_pkcs12(pfx, &self.senha, Pkcs12ImportPolicy::Relaxed);
+        let repositorio = abrir(&pfx)
+            .or_else(|erro| abrir(&pfx_para_der(&pfx).ok_or(erro)?))
             .map_err(|erro| format!("Erro ao ler o certificado. Verifique a senha: {erro}"))?;
         let (_, cadeia) = repositorio
             .private_key_chain()
