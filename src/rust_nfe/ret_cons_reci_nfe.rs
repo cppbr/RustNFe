@@ -3,7 +3,7 @@ use crate::base::container::Container;
 use crate::base::convdf::TpAmb;
 
 /// Retorno da consulta ao recibo de um lote de NF-e.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct RetConsReciNFe {
     pub versao: String,
     pub tpamb: TpAmb,

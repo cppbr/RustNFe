@@ -1,7 +1,7 @@
 use super::{InfNFe, InfNFeSupl, ProtNFe};
 
 /// Representa uma nota fiscal eletrônica individual.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Nfe {
     chave_acesso: String,
     xml_original: String,

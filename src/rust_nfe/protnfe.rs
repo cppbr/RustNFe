@@ -4,7 +4,7 @@
 use crate::base::convdf::TpAmb;
 
 /// Mensagem complementar que acompanha o protocolo.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct MensagemSefaz {
     codigo: String,
     texto: String,
@@ -29,7 +29,7 @@ impl MensagemSefaz {
 }
 
 /// Protocolo de autorização ou processamento da NF-e.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct ProtNFe {
     versao: String,
     id: String,

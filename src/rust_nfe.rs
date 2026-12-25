@@ -1,3 +1,5 @@
+mod classtrib;
+mod config;
 pub mod grupos;
 mod infnfe;
 mod infnfesupl;
@@ -5,16 +7,22 @@ mod nfe;
 mod nota_fiscal;
 mod protnfe;
 mod ret_cons_reci_nfe;
+mod urlnfe;
 
+pub use classtrib::TabelaClassTrib;
+pub use config::ConfigNFe;
 pub use infnfe::InfNFe;
 pub use infnfesupl::InfNFeSupl;
 pub use nfe::Nfe;
 pub use nota_fiscal::NotaFiscal;
 pub use protnfe::{MensagemSefaz, ProtNFe};
 pub use ret_cons_reci_nfe::RetConsReciNFe;
+pub use urlnfe::UrlNFe;
 
-#[derive(Default)]
+/// Ponto de entrada da biblioteca.
+#[derive(Debug, Default)]
 pub struct RustNfe {
+    pub config: ConfigNFe,
     pub nota_fiscal: NotaFiscal,
 }
 

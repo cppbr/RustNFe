@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /// Grupo suplementar da NF-e, com QR Code e endereço de consulta.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct InfNFeSupl {
     qrcode: String,
     urlchave: String,

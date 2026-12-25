@@ -6,7 +6,7 @@ use super::grupos::{
 };
 
 /// Representa o grupo `infNFe` da nota fiscal eletrônica.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct InfNFe {
     versao: String,
     id: String,

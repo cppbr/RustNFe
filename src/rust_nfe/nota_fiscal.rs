@@ -5,7 +5,7 @@ use crate::base::container::Container;
 use super::{Nfe, RetConsReciNFe};
 
 /// Gerencia as operações de nota fiscal eletrônica de uma instância de `RustNfe`.
-#[derive(Default)]
+#[derive(Debug, Clone, Default)]
 pub struct NotaFiscal {
     total_erros: usize,
     erro: String,
