@@ -2,7 +2,8 @@ use std::{fs, path::Path};
 
 use crate::base::container::Container;
 
-use super::{Nfe, RetConsReciNFe};
+use super::xmlread::XmlRead;
+use super::{ConfigNFe, Nfe, RetConsReciNFe};
 
 /// Gerencia as operações de nota fiscal eletrônica de uma instância de `RustNfe`.
 #[derive(Debug, Clone, Default)]
@@ -26,9 +27,23 @@ impl NotaFiscal {
         false
     }
 
-    pub fn gerar(&mut self) -> bool {
-        self.registrar_erro("A geração de XML ainda não está disponível.".into());
-        false
+    /// Gera o XML de todas as notas. O motivo de cada falha fica em `erro()` da própria nota.
+    pub fn gerar(&mut self, config: &ConfigNFe) -> bool {
+        let mut erros = 0;
+        for nota in &mut self.nfe {
+            if !nota.gerar_xml(config) {
+                erros += 1;
+            }
+        }
+        self.conferir("gerar", erros)
+    }
+
+    fn conferir(&mut self, operacao: &str, erros: usize) -> bool {
+        if erros > 0 {
+            self.erro = format!("Erro ao {operacao} {erros} nota(s).");
+        }
+        self.total_erros = erros;
+        erros == 0
     }
 
     pub fn validar(&mut self) -> bool {
@@ -41,8 +56,8 @@ impl NotaFiscal {
         false
     }
 
-    pub fn gerar_enviar(&mut self, num_lote: i32) -> bool {
-        self.gerar() && self.assinar() && self.validar() && self.enviar(num_lote)
+    pub fn gerar_enviar(&mut self, config: &ConfigNFe, num_lote: i32) -> bool {
+        self.gerar(config) && self.assinar() && self.validar() && self.enviar(num_lote)
     }
 
     pub fn load_from_file(&mut self, caminho: impl AsRef<Path>) -> bool {
@@ -69,13 +84,20 @@ impl NotaFiscal {
     }
 
     fn importar_xml(&mut self, xml: &[u8]) -> bool {
-        let mensagem = if xml.is_empty() {
-            "O XML está vazio."
-        } else {
-            "A importação de XML ainda não está disponível."
-        };
-        self.registrar_erro(mensagem.into());
-        false
+        let mut nota = Nfe::default();
+        let resultado = std::str::from_utf8(xml)
+            .map_err(|_| "O XML não está em UTF-8.".to_string())
+            .and_then(|xml| XmlRead::new(&mut nota).importar(xml));
+        match resultado {
+            Ok(()) => {
+                self.nfe.add_item(nota);
+                true
+            }
+            Err(erro) => {
+                self.registrar_erro(erro);
+                false
+            }
+        }
     }
 
     fn registrar_erro(&mut self, mensagem: String) {

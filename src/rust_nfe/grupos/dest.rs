@@ -11,6 +11,7 @@ pub struct Dest {
     pub gidentificacaoadicional: GIdentificacaoAdicional,
     cnpj: String,
     cpf: String,
+    idestrangeiro_informado: bool,
     idestrangeiro: String,
     xnome: String,
     indiedest: IndIEDest,
@@ -43,11 +44,18 @@ impl Dest {
         self.cpf = cpf.into();
     }
 
+    /// O documento foi informado, mesmo que em branco. É o caso do comprador no exterior sem
+    /// documento, em que a tag é gerada vazia.
+    pub fn has_idestrangeiro(&self) -> bool {
+        self.idestrangeiro_informado
+    }
+
     pub fn idestrangeiro(&self) -> &str {
         &self.idestrangeiro
     }
 
     pub fn set_idestrangeiro(&mut self, idestrangeiro: impl Into<String>) {
+        self.idestrangeiro_informado = true;
         self.idestrangeiro = idestrangeiro.into();
     }
 

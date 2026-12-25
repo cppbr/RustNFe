@@ -80,6 +80,15 @@ impl<'a, T> IntoIterator for &'a Container<T> {
     }
 }
 
+impl<'a, T> IntoIterator for &'a mut Container<T> {
+    type Item = &'a mut T;
+    type IntoIter = slice::IterMut<'a, T>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.items.iter_mut()
+    }
+}
+
 /// Acesso direto por posição. Assim como em `Vec`, um índice inexistente causa pânico.
 impl<T> Index<usize> for Container<T> {
     type Output = T;

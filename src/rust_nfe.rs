@@ -8,6 +8,8 @@ mod nota_fiscal;
 mod protnfe;
 mod ret_cons_reci_nfe;
 mod urlnfe;
+mod xmlread;
+mod xmlwrite;
 
 pub use classtrib::TabelaClassTrib;
 pub use config::ConfigNFe;

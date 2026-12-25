@@ -1,7 +1,9 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::base::convdf::TpAmb;
+use crate::base::convdf::{TpAmb, str_to_tp_amb};
+use crate::base::utilitario::{ler_data, para_int};
+use crate::base::xml::XmlLeitor;
 
 /// Mensagem complementar que acompanha o protocolo.
 #[derive(Debug, Clone, Default)]
@@ -164,6 +166,38 @@ impl ProtNFe {
 
     pub fn set_xmsg(&mut self, xmsg: impl Into<String>) {
         self.ultima_mensagem_mut().set_texto(xmsg);
+    }
+
+    /// Lê o grupo com o leitor posicionado na abertura de `protNFe`.
+    pub(crate) fn ler_xml(&mut self, xml: &mut XmlLeitor) {
+        self.clear();
+        self.set_versao(xml.atributo("versao"));
+        while xml.proximo_inicio() {
+            if xml.nome() != "infProt" {
+                xml.pular();
+                continue;
+            }
+            self.set_id(xml.atributo("Id"));
+            let mut codigo = String::new();
+            while xml.proximo_inicio() {
+                match xml.nome() {
+                    "tpAmb" => self.set_tpamb(str_to_tp_amb(&xml.ler_texto())),
+                    "verAplic" => self.set_veraplic(xml.ler_texto()),
+                    "chNFe" => self.set_chnfe(xml.ler_texto()),
+                    "dhRecbto" => self.set_dhrecbto(ler_data(&xml.ler_texto())),
+                    "nProt" => self.set_nprot(xml.ler_texto()),
+                    "digVal" => self.set_digval(xml.ler_texto()),
+                    "cStat" => self.set_cstat(para_int(&xml.ler_texto())),
+                    "xMotivo" => self.set_xmotivo(xml.ler_texto()),
+                    "cMsg" => codigo = xml.ler_texto(),
+                    "xMsg" => self.mensagens.push(MensagemSefaz {
+                        codigo: std::mem::take(&mut codigo),
+                        texto: xml.ler_texto(),
+                    }),
+                    _ => xml.pular(),
+                }
+            }
+        }
     }
 
     fn ultima_mensagem_mut(&mut self) -> &mut MensagemSefaz {
