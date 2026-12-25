@@ -1,8 +1,10 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
+use std::{io, path::Path};
+
 use crate::base::convdf::{TpAmb, str_to_tp_amb};
-use crate::base::utilitario::{ler_data, para_int};
+use crate::base::utilitario::{ler_data, para_int, salvar_arquivo};
 use crate::base::xml::XmlLeitor;
 
 /// Mensagem complementar que acompanha o protocolo.
@@ -166,6 +168,13 @@ impl ProtNFe {
 
     pub fn set_xmsg(&mut self, xmsg: impl Into<String>) {
         self.ultima_mensagem_mut().set_texto(xmsg);
+    }
+
+    /// Grava o XML. Sem nome, usa a chave de acesso seguida de `-nfe`.
+    pub fn salvar_xml(&self, pasta: impl AsRef<Path>, nome: &str) -> io::Result<()> {
+        let padrao = format!("{}-nfe", self.chnfe);
+        let nome = if nome.is_empty() { &padrao } else { nome };
+        salvar_arquivo(pasta, nome, ".xml", self.xml.as_bytes())
     }
 
     /// Lê o grupo com o leitor posicionado na abertura de `protNFe`.

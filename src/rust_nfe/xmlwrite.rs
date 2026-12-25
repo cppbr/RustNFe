@@ -1121,7 +1121,7 @@ impl<'a> XmlWrite<'a> {
             // CST
             if icms.cst() != CstICMS::None {
                 let mut cst = cst_icms_to_str(icms.cst()).to_string();
-                let mut cab = String::new();
+                let cab;
                 if cst.len() == 2 {
                     cab = if cst == "41" || cst == "50" {
                         "ICMS40".to_string()

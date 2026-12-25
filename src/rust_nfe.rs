@@ -8,11 +8,13 @@ mod nota_fiscal;
 mod protnfe;
 mod ret_cons_reci_nfe;
 mod urlnfe;
+mod wsnfe;
 mod xmlread;
 mod xmlwrite;
 
 pub use classtrib::TabelaClassTrib;
 pub use config::ConfigNFe;
+pub use grupos::*;
 pub use infnfe::InfNFe;
 pub use infnfesupl::InfNFeSupl;
 pub use nfe::Nfe;

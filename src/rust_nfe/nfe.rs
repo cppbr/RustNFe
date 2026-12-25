@@ -1,9 +1,14 @@
-use super::xmlwrite::XmlWrite;
+use super::wsnfe::validar;
+use super::xmlwrite::{
+    XmlWrite, emissao_offline, inf_nfe_supl_offline_v2, inf_nfe_supl_offline_v3,
+};
 use super::{ConfigNFe, InfNFe, InfNFeSupl, ProtNFe};
+use crate::base::assinatura::{assinar_xml, remover_filhos};
 use crate::base::convdf::{ModeloDF, UF, int_to_uf, modelo_df_to_str};
-use crate::base::utilitario::{cpf_valido, dv_modulo11, formatar_data};
+use crate::base::utilitario::{cpf_valido, dv_modulo11, extrair, formatar_data};
 use crate::convnf::{
-    FinNFe, IdDest, IndFinal, IndPres, ProcEmi, TpEmis, TpImp, TpNF, tp_emis_to_str,
+    FinNFe, IdDest, IndFinal, IndPres, ProcEmi, TpEmis, TpImp, TpNF, VersaoQrCodeNF,
+    tp_emis_to_str, versao_nf_to_str,
 };
 
 /// Representa uma nota fiscal eletrônica individual.
@@ -61,10 +66,6 @@ impl Nfe {
         self.xml_assinado = xml.into();
     }
 
-    pub(crate) fn set_erro(&mut self, erro: impl Into<String>) {
-        self.erro = erro.into();
-    }
-
     /// Gera a chave de acesso e o XML da nota. Descarta o que tinha sido gerado, assinado ou
     /// autorizado antes. Em caso de falha, o motivo fica em [`Self::erro`].
     pub fn gerar_xml(&mut self, config: &ConfigNFe) -> bool {
@@ -84,6 +85,74 @@ impl Nfe {
                 false
             }
         }
+    }
+
+    /// Assina o XML da nota. Em caso de falha, o motivo fica em [`Self::erro`].
+    ///
+    /// Em uma nota carregada já assinada, a assinatura anterior é substituída.
+    pub fn assinar_xml(&mut self, config: &ConfigNFe) -> bool {
+        self.erro.clear();
+        self.xml_assinado.clear();
+        self.infnfesupl.clear();
+        match self.assinar(config) {
+            Ok(xml) => {
+                self.xml_assinado = xml;
+                true
+            }
+            Err(erro) => {
+                self.erro = erro;
+                false
+            }
+        }
+    }
+
+    fn assinar(&mut self, config: &ConfigNFe) -> Result<String, String> {
+        if !config.certificado.carregado() {
+            return Err("Carregue o certificado digital antes de assinar a nota.".into());
+        }
+        let ide = &self.infnfe.ide;
+        let usa_qr_code = ide.r#mod() == ModeloDF::NFCe || ide.usa_danfe_simplificado_tipo2();
+        let versao = XmlWrite::versao_qr_code(&self.infnfe, config);
+        let offline = usa_qr_code && emissao_offline(versao, ide.tpemis());
+
+        // Na emissão off-line, o suplemento depende da assinatura e é refeito com ela.
+        let descartar: &[&str] = if offline {
+            &["Signature", "infNFeSupl"]
+        } else {
+            &["Signature"]
+        };
+        let original = remover_filhos(&self.xml_original, descartar)?;
+        let id = format!("NFe{}", self.chave_acesso);
+        let mut xml = assinar_xml(&original, "infNFe", &id, &config.certificado)?;
+        if offline {
+            let suplemento = if versao == VersaoQrCodeNF::V300 {
+                inf_nfe_supl_offline_v3(&self.chave_acesso, &self.infnfe, &config.certificado)?
+            } else {
+                let digest = extrair(&xml, "<DigestValue>", "</DigestValue>");
+                let digest = digest
+                    .trim_start_matches("<DigestValue>")
+                    .trim_end_matches("</DigestValue>");
+                inf_nfe_supl_offline_v2(&self.chave_acesso, &self.infnfe, config, digest)?
+            };
+            // O suplemento fica antes da assinatura, que é o último elemento da nota.
+            let posicao = xml
+                .rfind("<Signature ")
+                .ok_or("A nota assinada não contém a assinatura.")?;
+            xml.insert_str(posicao, &suplemento);
+        }
+        if usa_qr_code {
+            self.infnfesupl.ler_trecho(&xml)?;
+        }
+        Ok(xml)
+    }
+
+    /// Valida o XML assinado pelo schema. Em caso de falha, o motivo fica em [`Self::erro`].
+    pub fn validar_xml(&mut self, config: &ConfigNFe) -> bool {
+        let schema = format!("nfe_v{}.xsd", versao_nf_to_str(config.versao()));
+        self.erro = validar(config, &self.xml_assinado, &schema)
+            .err()
+            .unwrap_or_default();
+        self.erro.is_empty()
     }
 
     fn gerar(&mut self, config: &ConfigNFe) -> Result<String, String> {

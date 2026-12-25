@@ -3,7 +3,7 @@
 
 //! Funções de apoio a números, datas, textos e arquivos.
 
-use std::{cell::RefCell, fs, io, path::Path};
+use std::{fs, io, path::Path};
 
 use chrono::{DateTime, Datelike, Local, NaiveDate, NaiveDateTime, SecondsFormat, TimeZone};
 
@@ -75,6 +75,19 @@ pub fn extrair(texto: &str, inicio: &str, fim: &str) -> String {
         .find(fim)
         .map(|posicao| resto[..posicao + fim.len()].to_string())
         .unwrap_or_default()
+}
+
+/// A chave de acesso tem 44 posições, com letras permitidas apenas no CNPJ.
+pub fn formato_de_chave(chave: &str) -> bool {
+    chave.len() == 44
+        && chave.bytes().enumerate().all(|(posicao, byte)| {
+            byte.is_ascii_digit() || ((6..18).contains(&posicao) && byte.is_ascii_uppercase())
+        })
+}
+
+/// A chave de acesso tem o formato e o dígito verificador corretos.
+pub fn chave_valida(chave: &str) -> bool {
+    formato_de_chave(chave) && dv_modulo11(&chave[..43]) == para_int(&chave[43..])
 }
 
 /// Dígito verificador por módulo 11. Letras maiúsculas valem o código ASCII menos 48.
@@ -198,20 +211,6 @@ pub fn salvar_arquivo(
     fs::write(pasta.join(nome), dados)
 }
 
-thread_local! {
-    static AVISO: RefCell<String> = const { RefCell::new(String::new()) };
-}
-
-/// Guarda o motivo de uma recusa para compor a mensagem de erro da operação em andamento.
-pub(crate) fn registrar_aviso(mensagem: impl Into<String>) {
-    AVISO.with(|aviso| *aviso.borrow_mut() = mensagem.into());
-}
-
-/// Retira o último motivo registrado nesta thread.
-pub(crate) fn tomar_aviso() -> String {
-    AVISO.with(RefCell::take)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -224,6 +223,18 @@ mod tests {
     }
 
     #[test]
+    fn chave_de_acesso() {
+        let mut chave = String::from("1126121234567800019555001000000001100000001");
+        chave += &dv_modulo11(&chave).to_string();
+        assert!(chave_valida(&chave));
+        assert!(!chave_valida(&chave[..43]));
+        let letra = format!("1126A{}", &chave[5..]);
+        assert!(!formato_de_chave(&letra));
+        assert!(formato_de_chave(&chave.replacen("12345678", "12ABC678", 1)));
+        assert!(!formato_de_chave(&chave.replacen('1', "á", 1)));
+    }
+
+    #[test]
     fn cpf() {
         assert!(cpf_valido("52998224725"));
         assert!(!cpf_valido("52998224724"));
@@ -233,8 +244,9 @@ mod tests {
 
     #[test]
     fn datas_preservam_o_fuso() {
-        let data = Some("2026-12-24T10:20:30-04:00");
-        assert_eq!(data_para_str(data, FormatoData::Iso), data.unwrap());
+        let texto = "2026-12-24T10:20:30-04:00";
+        let data = Some(texto);
+        assert_eq!(data_para_str(data, FormatoData::Iso), texto);
         assert_eq!(formatar_data(data, "yyMM"), "2612");
         assert_eq!(formatar_data(data, "dd"), "24");
         assert_eq!(ler_data("2026-13-01"), None);

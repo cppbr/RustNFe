@@ -194,6 +194,7 @@ pub(crate) fn remover_filhos(xml: &str, nomes: &[&str]) -> Result<String, String
 }
 
 /// Confere o resumo de cada elemento assinado. Não confere a cadeia do certificado.
+#[cfg(test)]
 pub(crate) fn conferir_digest(xml: &str) -> Result<usize, String> {
     let documento = Document::parse(xml).map_err(|erro| format!("XML inválido: {erro}"))?;
     let mut total = 0;
