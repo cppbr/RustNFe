@@ -4,7 +4,7 @@
 use super::{Cide, Encerrante, OrigComb};
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Comb {
     pub cide: Cide,
     pub encerrante: Encerrante,

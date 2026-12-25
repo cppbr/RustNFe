@@ -3,7 +3,7 @@
 
 use crate::convnf::{TBand, TpIntegra};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Card {
     tpintegra: TpIntegra,
     cnpj: String,

@@ -4,7 +4,7 @@
 use super::Lacres;
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Vol {
     pub lacres: Container<Lacres>,
     qvol: f64,

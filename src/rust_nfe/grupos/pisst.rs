@@ -3,7 +3,7 @@
 
 use crate::convnf::IndTot;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct PisST {
     vbc: f64,
     ppis: f64,

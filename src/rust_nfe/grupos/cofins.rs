@@ -3,7 +3,7 @@
 
 use crate::convnf::CstCOFINS;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Cofins {
     cst: CstCOFINS,
     vbc: f64,

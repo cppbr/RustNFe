@@ -4,7 +4,7 @@
 use super::DetPag;
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Pag {
     pub detpag: Container<DetPag>,
     vtroco: f64,

@@ -3,7 +3,7 @@
 
 use crate::convnf::IndTot;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct CofinsST {
     vbc: f64,
     pcofins: f64,

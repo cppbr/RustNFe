@@ -4,7 +4,7 @@
 use super::{ObsCont, ObsFisco, ProcRef};
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct InfAdic {
     pub obscont: Container<ObsCont>,
     pub obsfisco: Container<ObsFisco>,

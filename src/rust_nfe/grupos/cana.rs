@@ -4,17 +4,23 @@
 use super::{Deduc, ForDia};
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Cana {
     pub fordia: Container<ForDia>,
     pub deduc: Container<Deduc>,
     safra: String,
     r#ref: String,
+    // ZC07
     qtotmes: f64,
+    // ZC08
     qtotant: f64,
+    // ZC09
     qtotger: f64,
+    // ZC13
     vfor: f64,
+    // ZC14
     vtotded: f64,
+    // ZC15
     vliqfor: f64,
 }
 

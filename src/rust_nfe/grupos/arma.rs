@@ -3,7 +3,7 @@
 
 use crate::convnf::TpArma;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Arma {
     tparma: TpArma,
     nserie: String,

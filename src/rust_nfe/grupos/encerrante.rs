@@ -1,7 +1,7 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Encerrante {
     nbico: i32,
     nbomba: i32,
@@ -56,6 +56,7 @@ impl Encerrante {
         self.vencfin = vencfin;
     }
 
+    /// Acesso legado: preferir Comb::get_pBio()/set_pBio().
     pub fn pbio(&self) -> f64 {
         self.pbio
     }

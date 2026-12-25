@@ -1,7 +1,9 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug)]
+use crate::base::utilitario::para_int;
+
+#[derive(Debug, Clone, Default)]
 pub struct Retirada {
     cnpj: String,
     cpf: String,
@@ -19,29 +21,6 @@ pub struct Retirada {
     fone: String,
     email: String,
     ie: String,
-}
-
-impl Default for Retirada {
-    fn default() -> Self {
-        Self {
-            cnpj: Default::default(),
-            cpf: Default::default(),
-            xnome: Default::default(),
-            xlgr: Default::default(),
-            nro: String::from("0"),
-            xcpl: Default::default(),
-            xbairro: Default::default(),
-            cmun: Default::default(),
-            xmun: Default::default(),
-            uf: Default::default(),
-            cep: Default::default(),
-            cpais: Default::default(),
-            xpais: Default::default(),
-            fone: Default::default(),
-            email: Default::default(),
-            ie: Default::default(),
-        }
-    }
 }
 
 impl Retirada {
@@ -82,18 +61,18 @@ impl Retirada {
     }
 
     pub fn nro(&self) -> i32 {
-        self.nro.trim().parse().unwrap_or_default()
+        para_int(&self.nro)
     }
 
     pub fn set_nro(&mut self, nro: i32) {
         self.nro = nro.to_string();
     }
 
-    pub fn nro_texto(&self) -> &str {
+    pub fn nrotexto(&self) -> &str {
         &self.nro
     }
 
-    pub fn set_nro_texto(&mut self, nro: impl Into<String>) {
+    pub fn set_nrotexto(&mut self, nro: impl Into<String>) {
         self.nro = nro.into();
     }
 

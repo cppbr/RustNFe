@@ -3,7 +3,7 @@
 
 use crate::convnf::CstPIS;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Pis {
     cst: CstPIS,
     vbc: f64,

@@ -1,7 +1,10 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+use crate::base::utilitario::quase_zero;
+
+/// W31 - ISTot - Grupo total do Imposto Seletivo
+#[derive(Debug, Clone, Default)]
 pub struct IsTot {
     vis: f64,
 }
@@ -9,6 +12,10 @@ pub struct IsTot {
 impl IsTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vis)
     }
 
     pub fn vis(&self) -> f64 {
@@ -20,69 +27,8 @@ impl IsTot {
     }
 }
 
-#[derive(Debug, Default)]
-pub struct IbsCbsTot {
-    pub gibs: GIBSTot,
-    pub gcbs: GCBSTot,
-    pub gmono: GMonoTot,
-    pub gestornocred: GEstornoCredTot,
-    vbcibscbs: f64,
-}
-
-impl IbsCbsTot {
-    pub fn clear(&mut self) {
-        *self = Self::default();
-    }
-
-    pub fn vbcibscbs(&self) -> f64 {
-        self.vbcibscbs
-    }
-
-    pub fn set_vbcibscbs(&mut self, vbcibscbs: f64) {
-        self.vbcibscbs = vbcibscbs;
-    }
-}
-
-#[derive(Debug, Default)]
-pub struct GIBSTot {
-    pub gibsuf: GIBSUFTot,
-    pub gibsmun: GIBSMunTot,
-    vibs: f64,
-    vcredpres: f64,
-    vcredprescondsus: f64,
-}
-
-impl GIBSTot {
-    pub fn clear(&mut self) {
-        *self = Self::default();
-    }
-
-    pub fn vibs(&self) -> f64 {
-        self.vibs
-    }
-
-    pub fn set_vibs(&mut self, vibs: f64) {
-        self.vibs = vibs;
-    }
-
-    pub fn vcredpres(&self) -> f64 {
-        self.vcredpres
-    }
-
-    pub fn set_vcredpres(&mut self, vcredpres: f64) {
-        self.vcredpres = vcredpres;
-    }
-
-    pub fn vcredprescondsus(&self) -> f64 {
-        self.vcredprescondsus
-    }
-
-    pub fn set_vcredprescondsus(&mut self, vcredprescondsus: f64) {
-        self.vcredprescondsus = vcredprescondsus;
-    }
-}
-
-#[derive(Debug, Default)]
+/// W37 - gIBSUF - Grupo total do IBS da UF
+#[derive(Debug, Clone, Default)]
 pub struct GIBSUFTot {
     vdif: f64,
     vdevtrib: f64,
@@ -92,6 +38,10 @@ pub struct GIBSUFTot {
 impl GIBSUFTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vdif) && quase_zero(self.vdevtrib) && quase_zero(self.vibsuf)
     }
 
     pub fn vdif(&self) -> f64 {
@@ -119,7 +69,8 @@ impl GIBSUFTot {
     }
 }
 
-#[derive(Debug, Default)]
+/// W42 - gIBSMun - Grupo total do IBS do município
+#[derive(Debug, Clone, Default)]
 pub struct GIBSMunTot {
     vdif: f64,
     vdevtrib: f64,
@@ -129,6 +80,10 @@ pub struct GIBSMunTot {
 impl GIBSMunTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vdif) && quase_zero(self.vdevtrib) && quase_zero(self.vibsmun)
     }
 
     pub fn vdif(&self) -> f64 {
@@ -156,7 +111,56 @@ impl GIBSMunTot {
     }
 }
 
-#[derive(Debug, Default)]
+/// W36 - gIBS - Grupo total do IBS
+#[derive(Debug, Clone, Default)]
+pub struct GIBSTot {
+    pub gibsuf: GIBSUFTot,
+    pub gibsmun: GIBSMunTot,
+    vibs: f64,
+    vcredpres: f64,
+    vcredprescondsus: f64,
+}
+
+impl GIBSTot {
+    pub fn clear(&mut self) {
+        *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vibs)
+            && quase_zero(self.vcredpres)
+            && quase_zero(self.vcredprescondsus)
+            && self.gibsuf.is_empty()
+            && self.gibsmun.is_empty()
+    }
+
+    pub fn vibs(&self) -> f64 {
+        self.vibs
+    }
+
+    pub fn set_vibs(&mut self, vibs: f64) {
+        self.vibs = vibs;
+    }
+
+    pub fn vcredpres(&self) -> f64 {
+        self.vcredpres
+    }
+
+    pub fn set_vcredpres(&mut self, vcredpres: f64) {
+        self.vcredpres = vcredpres;
+    }
+
+    pub fn vcredprescondsus(&self) -> f64 {
+        self.vcredprescondsus
+    }
+
+    pub fn set_vcredprescondsus(&mut self, vcredprescondsus: f64) {
+        self.vcredprescondsus = vcredprescondsus;
+    }
+}
+
+/// W50 - gCBS - Grupo total da CBS
+#[derive(Debug, Clone, Default)]
 pub struct GCBSTot {
     vdif: f64,
     vdevtrib: f64,
@@ -168,6 +172,14 @@ pub struct GCBSTot {
 impl GCBSTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vdif)
+            && quase_zero(self.vdevtrib)
+            && quase_zero(self.vcbs)
+            && quase_zero(self.vcredpres)
+            && quase_zero(self.vcredprescondsus)
     }
 
     pub fn vdif(&self) -> f64 {
@@ -211,7 +223,8 @@ impl GCBSTot {
     }
 }
 
-#[derive(Debug, Default)]
+/// W57 - gMono - Grupo total da monofasia
+#[derive(Debug, Clone, Default)]
 pub struct GMonoTot {
     vibsmono: f64,
     vcbsmono: f64,
@@ -224,6 +237,15 @@ pub struct GMonoTot {
 impl GMonoTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vibsmono)
+            && quase_zero(self.vcbsmono)
+            && quase_zero(self.vibsmonoreten)
+            && quase_zero(self.vcbsmonoreten)
+            && quase_zero(self.vibsmonoret)
+            && quase_zero(self.vcbsmonoret)
     }
 
     pub fn vibsmono(&self) -> f64 {
@@ -275,7 +297,8 @@ impl GMonoTot {
     }
 }
 
-#[derive(Debug, Default)]
+/// W59e - gEstornoCred - Grupo total do estorno de crédito
+#[derive(Debug, Clone, Default)]
 pub struct GEstornoCredTot {
     vibsestcred: f64,
     vcbsestcred: f64,
@@ -284,6 +307,10 @@ pub struct GEstornoCredTot {
 impl GEstornoCredTot {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vibsestcred) && quase_zero(self.vcbsestcred)
     }
 
     pub fn vibsestcred(&self) -> f64 {
@@ -300,5 +327,72 @@ impl GEstornoCredTot {
 
     pub fn set_vcbsestcred(&mut self, vcbsestcred: f64) {
         self.vcbsestcred = vcbsestcred;
+    }
+}
+
+/// W59h - gTribSN - Totais da composição do IBS e da CBS para o Simples Nacional
+#[derive(Debug, Clone, Default)]
+pub struct GTribSNTot {
+    vibssn: f64,
+    vcbssn: f64,
+}
+
+impl GTribSNTot {
+    pub fn clear(&mut self) {
+        *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vibssn) && quase_zero(self.vcbssn)
+    }
+
+    pub fn vibssn(&self) -> f64 {
+        self.vibssn
+    }
+
+    pub fn set_vibssn(&mut self, vibssn: f64) {
+        self.vibssn = vibssn;
+    }
+
+    pub fn vcbssn(&self) -> f64 {
+        self.vcbssn
+    }
+
+    pub fn set_vcbssn(&mut self, vcbssn: f64) {
+        self.vcbssn = vcbssn;
+    }
+}
+
+/// W34 - IBSCBSTot - Totais da NF-e com IBS e CBS
+#[derive(Debug, Clone, Default)]
+pub struct IbsCbsTot {
+    pub gibs: GIBSTot,
+    pub gcbs: GCBSTot,
+    pub gmono: GMonoTot,
+    pub gestornocred: GEstornoCredTot,
+    pub gtribsn: GTribSNTot,
+    vbcibscbs: f64,
+}
+
+impl IbsCbsTot {
+    pub fn clear(&mut self) {
+        *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vbcibscbs)
+            && self.gibs.is_empty()
+            && self.gcbs.is_empty()
+            && self.gmono.is_empty()
+            && self.gestornocred.is_empty()
+            && self.gtribsn.is_empty()
+    }
+
+    pub fn vbcibscbs(&self) -> f64 {
+        self.vbcibscbs
+    }
+
+    pub fn set_vbcibscbs(&mut self, vbcibscbs: f64) {
+        self.vbcibscbs = vbcibscbs;
     }
 }

@@ -3,7 +3,7 @@
 
 use super::{Cofins, CofinsST, IbsCbs, Icms, IcmsUFDest, Ii, Ipi, Is, IssQN, Pis, PisST};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Imposto {
     pub icms: Icms,
     pub icmsufdest: IcmsUFDest,
@@ -14,7 +14,9 @@ pub struct Imposto {
     pub cofins: Cofins,
     pub cofinsst: CofinsST,
     pub issqn: IssQN,
+    // UB01
     pub is: Is,
+    // UB12
     pub ibscbs: IbsCbs,
     vtottrib: f64,
 }

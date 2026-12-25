@@ -1,12 +1,16 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-use super::EnderEmit;
-use crate::convnf::Crt;
+use super::{EnderEmit, GContranotaPR, GIdentificacaoAdicional};
+use crate::convnf::{Crt, TpRegimeIBSCBS};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Emit {
     pub enderemit: EnderEmit,
+    // C23
+    pub gidentificacaoadicional: GIdentificacaoAdicional,
+    // C26
+    pub gcontranotapr: GContranotaPR,
     cnpj: String,
     cpf: String,
     xnome: String,
@@ -16,6 +20,9 @@ pub struct Emit {
     im: String,
     cnae: String,
     crt: Crt,
+    // C21a
+    tpregimeibscbs: TpRegimeIBSCBS,
+    // C22
     isufemit: String,
 }
 
@@ -94,6 +101,14 @@ impl Emit {
 
     pub fn set_crt(&mut self, crt: Crt) {
         self.crt = crt;
+    }
+
+    pub fn tpregimeibscbs(&self) -> TpRegimeIBSCBS {
+        self.tpregimeibscbs
+    }
+
+    pub fn set_tpregimeibscbs(&mut self, tpregimeibscbs: TpRegimeIBSCBS) {
+        self.tpregimeibscbs = tpregimeibscbs;
     }
 
     pub fn isufemit(&self) -> &str {

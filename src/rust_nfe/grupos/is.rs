@@ -1,7 +1,10 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+use crate::base::utilitario::quase_zero;
+
+/// UB01 - Informações do Imposto Seletivo (NT 2025.002)
+#[derive(Debug, Clone, Default)]
 pub struct Is {
     cstis: String,
     cclasstribis: String,
@@ -16,6 +19,17 @@ pub struct Is {
 impl Is {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.cstis.is_empty()
+            && self.cclasstribis.is_empty()
+            && quase_zero(self.vbcis)
+            && quase_zero(self.pis)
+            && quase_zero(self.adremis)
+            && self.utrib.is_empty()
+            && quase_zero(self.qtrib)
+            && quase_zero(self.vis)
     }
 
     pub fn cstis(&self) -> &str {

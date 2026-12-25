@@ -3,7 +3,7 @@
 
 use crate::convnf::{CondVeic, TpOp, TpRest};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct VeicProd {
     tpop: TpOp,
     chassi: String,

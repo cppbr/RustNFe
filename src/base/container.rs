@@ -17,10 +17,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-use std::{mem, slice};
+use std::{mem, ops::Index, slice};
 
 /// Mantém um rascunho e os itens que já foram confirmados.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Container<T> {
     /// Preencha o rascunho e chame `add()` para confirmá-lo.
     pub obj: T,
@@ -77,5 +77,14 @@ impl<'a, T> IntoIterator for &'a Container<T> {
 
     fn into_iter(self) -> Self::IntoIter {
         self.iter()
+    }
+}
+
+/// Acesso direto por posição. Assim como em `Vec`, um índice inexistente causa pânico.
+impl<T> Index<usize> for Container<T> {
+    type Output = T;
+
+    fn index(&self, index: usize) -> &T {
+        &self.items[index]
     }
 }

@@ -1,9 +1,10 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
+use crate::base::utilitario::quase_zero;
 use crate::convnf::{IndISS, IndIncentivo};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct IssQN {
     vbc: f64,
     valiq: f64,
@@ -26,6 +27,25 @@ pub struct IssQN {
 impl IssQN {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        quase_zero(self.vbc)
+            && quase_zero(self.valiq)
+            && quase_zero(self.vissqn)
+            && self.cmunfg == 0
+            && self.clistserv.is_empty()
+            && quase_zero(self.vdeducao)
+            && quase_zero(self.voutro)
+            && quase_zero(self.vdescincond)
+            && quase_zero(self.vdesccond)
+            && quase_zero(self.vissret)
+            && self.indiss == IndISS::None
+            && self.cservico.is_empty()
+            && self.cmun == 0
+            && self.cpais == 0
+            && self.nprocesso.is_empty()
+            && self.indincentivo == IndIncentivo::None
     }
 
     pub fn vbc(&self) -> f64 {

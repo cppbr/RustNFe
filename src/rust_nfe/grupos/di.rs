@@ -5,13 +5,15 @@ use super::Adi;
 use crate::base::container::Container;
 use crate::convnf::{TpIntermedio, TpViaTransp};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Di {
     pub adi: Container<Adi>,
     ndi: String,
+    // Formato: “AAAA-MM-DD”
     ddi: Option<String>,
     xlocdesemb: String,
     ufdesemb: String,
+    // Formato: “AAAA-MM-DD”
     ddesemb: Option<String>,
     tpviatransp: TpViaTransp,
     vafrmm: f64,

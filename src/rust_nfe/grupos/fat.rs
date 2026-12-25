@@ -1,7 +1,7 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Fat {
     nfat: String,
     vorig: f64,

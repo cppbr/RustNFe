@@ -4,7 +4,7 @@
 use super::{Dup, Fat};
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Cobr {
     pub fat: Fat,
     pub dup: Container<Dup>,

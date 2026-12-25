@@ -9,10 +9,12 @@ use crate::convnf::{
     TpNFDebito,
 };
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Ide {
     pub nfref: Container<NFRef>,
+    // BB01
     pub gcompragov: GCompraGov,
+    // BC01 - substituído por det->gPagAntecipado (VD01)
     pub gpagantecipado: GPagAntecipado,
     cuf: i32,
     cnf: i32,
@@ -22,21 +24,26 @@ pub struct Ide {
     nnf: i32,
     dhemi: Option<String>,
     dhsaient: Option<String>,
+    // B10a
     dpreventrega: Option<String>,
     tpnf: TpNF,
     iddest: IdDest,
     cmunfg: i32,
+    // B12a
     cmunfgibs: i32,
     tpimp: TpImp,
     tpemis: TpEmis,
     cdv: String,
     tpamb: TpAmb,
     finnfe: FinNFe,
+    // B25.1
     tpnfdebito: TpNFDebito,
+    // B25.2
     tpnfcredito: TpNFCredito,
     indfinal: IndFinal,
     indpres: IndPres,
     indintermed: IndIntermed,
+    // B25d
     cindop: String,
     procemi: ProcEmi,
     verproc: String,

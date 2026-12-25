@@ -1,12 +1,14 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-use super::EnderDest;
+use super::{EnderDest, GIdentificacaoAdicional};
 use crate::convnf::IndIEDest;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Dest {
     pub enderdest: EnderDest,
+    // E21
+    pub gidentificacaoadicional: GIdentificacaoAdicional,
     cnpj: String,
     cpf: String,
     idestrangeiro: String,
@@ -16,6 +18,8 @@ pub struct Dest {
     isuf: String,
     im: String,
     email: String,
+    // E20
+    ccibobra: String,
 }
 
 impl Dest {
@@ -93,5 +97,13 @@ impl Dest {
 
     pub fn set_email(&mut self, email: impl Into<String>) {
         self.email = email.into();
+    }
+
+    pub fn ccibobra(&self) -> &str {
+        &self.ccibobra
+    }
+
+    pub fn set_ccibobra(&mut self, ccibobra: impl Into<String>) {
+        self.ccibobra = ccibobra.into();
     }
 }

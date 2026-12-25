@@ -17,6 +17,7 @@ mod cofinsst;
 mod comb;
 mod compra;
 mod compragov;
+mod contranotapr;
 mod deduc;
 mod dest;
 mod det;
@@ -42,6 +43,8 @@ mod icms;
 mod icmstot;
 mod icmsufdest;
 mod ide;
+mod identificacaoadicional;
+mod identprod;
 mod ii;
 mod imposto;
 mod impostodevol;
@@ -94,6 +97,7 @@ pub use cofinsst::CofinsST;
 pub use comb::Comb;
 pub use compra::Compra;
 pub use compragov::GCompraGov;
+pub use contranotapr::GContranotaPR;
 pub use deduc::Deduc;
 pub use dest::Dest;
 pub use det::Det;
@@ -113,9 +117,9 @@ pub use fat::Fat;
 pub use fordia::ForDia;
 pub use gcred::GCred;
 pub use ibscbs::{
-    GALCZFMCBS, GAjusteCompet, GCBS, GCredPres, GCredPresIBSZFM, GCredPresOper, GDevTrib, GDif,
-    GEstornoCred, GIBSCBS, GIBSMun, GIBSUF, GRed, GTransfCred, GTribCompraGov, GTribRegular,
-    IbsCbs,
+    GALCZFMCBS, GAjusteCompet, GCBS, GCBSSN, GCredPres, GCredPresIBSZFM, GCredPresOper, GDevTrib,
+    GDif, GEstornoCred, GIBSCBS, GIBSMun, GIBSSN, GIBSUF, GRed, GRedBC, GTransfCred,
+    GTribCompraGov, GTribRegular, GTribSN, IbsCbs,
 };
 pub use ibscbsmono::{
     GCBSMonoAdRem, GCBSMonoAdValorem, GCBSMonoPadraoAdRem, GCBSMonoPadraoAdValorem, GCBSMonoRet,
@@ -124,12 +128,15 @@ pub use ibscbsmono::{
     GIBSMonoRetenAdRem, GIBSMonoRetenAdValorem, GIBSpBioDiferenca,
 };
 pub use ibscbstot::{
-    GCBSTot, GEstornoCredTot, GIBSMunTot, GIBSTot, GIBSUFTot, GMonoTot, IbsCbsTot, IsTot,
+    GCBSTot, GEstornoCredTot, GIBSMunTot, GIBSTot, GIBSUFTot, GMonoTot, GTribSNTot, IbsCbsTot,
+    IsTot,
 };
 pub use icms::Icms;
 pub use icmstot::IcmsTot;
 pub use icmsufdest::IcmsUFDest;
 pub use ide::Ide;
+pub use identificacaoadicional::GIdentificacaoAdicional;
+pub use identprod::IdentProd;
 pub use ii::Ii;
 pub use imposto::Imposto;
 pub use impostodevol::ImpostoDevol;

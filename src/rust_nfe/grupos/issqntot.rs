@@ -3,7 +3,7 @@
 
 use crate::convnf::CRegTrib;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct IssQNtot {
     vserv: f64,
     vbc: f64,

@@ -1,7 +1,7 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct InfIntermed {
     cnpj: String,
     idcadinttran: String,
@@ -20,8 +20,8 @@ impl InfIntermed {
         self.cnpj = cnpj.into();
     }
 
-    pub fn idcadinttran(&self) -> &str {
-        &self.idcadinttran
+    pub fn idcadinttran(&self) -> String {
+        self.idcadinttran.to_string()
     }
 
     pub fn set_idcadinttran(&mut self, idcadinttran: impl Into<String>) {

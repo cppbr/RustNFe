@@ -18,9 +18,10 @@ limitations under the License.
 */
 
 /// Unidades federativas e seus códigos IBGE.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum UF {
+    #[default]
     None = -1,
     RO = 11,
     AC = 12,
@@ -52,9 +53,10 @@ pub enum UF {
 }
 
 /// Modelo do documento fiscal eletrônico.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum ModeloDF {
+    #[default]
     NFe = 55,
     NFCe = 65,
 }
@@ -126,5 +128,114 @@ pub const fn tp_amb_to_str(value: TpAmb) -> &'static str {
         TpAmb::None => "",
         TpAmb::Producao => "1",
         TpAmb::Homologacao => "2",
+    }
+}
+
+/// Interpreta a sigla da UF.
+pub fn str_to_uf(value: &str) -> UF {
+    match value {
+        "RO" => UF::RO,
+        "AC" => UF::AC,
+        "AM" => UF::AM,
+        "RR" => UF::RR,
+        "PA" => UF::PA,
+        "AP" => UF::AP,
+        "TO" => UF::TO,
+        "MA" => UF::MA,
+        "PI" => UF::PI,
+        "CE" => UF::CE,
+        "RN" => UF::RN,
+        "PB" => UF::PB,
+        "PE" => UF::PE,
+        "AL" => UF::AL,
+        "SE" => UF::SE,
+        "BA" => UF::BA,
+        "MG" => UF::MG,
+        "ES" => UF::ES,
+        "RJ" => UF::RJ,
+        "SP" => UF::SP,
+        "PR" => UF::PR,
+        "SC" => UF::SC,
+        "RS" => UF::RS,
+        "MS" => UF::MS,
+        "MT" => UF::MT,
+        "GO" => UF::GO,
+        "DF" => UF::DF,
+        _ => UF::None,
+    }
+}
+
+/// Código IBGE da UF.
+pub const fn uf_to_int(value: UF) -> i32 {
+    value as i32
+}
+
+/// Interpreta o código IBGE da UF. Códigos inexistentes resultam em `UF::None`.
+pub const fn int_to_uf(value: i32) -> UF {
+    match value {
+        11 => UF::RO,
+        12 => UF::AC,
+        13 => UF::AM,
+        14 => UF::RR,
+        15 => UF::PA,
+        16 => UF::AP,
+        17 => UF::TO,
+        21 => UF::MA,
+        22 => UF::PI,
+        23 => UF::CE,
+        24 => UF::RN,
+        25 => UF::PB,
+        26 => UF::PE,
+        27 => UF::AL,
+        28 => UF::SE,
+        29 => UF::BA,
+        31 => UF::MG,
+        32 => UF::ES,
+        33 => UF::RJ,
+        35 => UF::SP,
+        41 => UF::PR,
+        42 => UF::SC,
+        43 => UF::RS,
+        50 => UF::MS,
+        51 => UF::MT,
+        52 => UF::GO,
+        53 => UF::DF,
+        _ => UF::None,
+    }
+}
+
+/// Interpreta a tag `mod`. `None` quando o modelo não é de um documento eletrônico suportado.
+pub fn str_to_modelo_df(value: &str) -> Option<ModeloDF> {
+    match value {
+        "55" => Some(ModeloDF::NFe),
+        "65" => Some(ModeloDF::NFCe),
+        _ => None,
+    }
+}
+
+/// Interpreta a tag `tpAmb`.
+pub fn str_to_tp_amb(value: &str) -> TpAmb {
+    match value {
+        "1" => TpAmb::Producao,
+        "2" => TpAmb::Homologacao,
+        _ => TpAmb::None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn uf_vai_e_volta() {
+        for codigo in 0..60 {
+            let uf = int_to_uf(codigo);
+            if uf != UF::None {
+                assert_eq!(uf_to_int(uf), codigo);
+                assert_eq!(str_to_uf(uf_to_str(uf)), uf);
+            }
+        }
+        assert_eq!(str_to_uf("AM"), UF::AM);
+        assert_eq!(int_to_uf(18), UF::None);
     }
 }

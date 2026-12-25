@@ -3,7 +3,7 @@
 
 use crate::convnf::CstIPI;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Ipi {
     cnpjprod: String,
     cselo: String,

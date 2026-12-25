@@ -1,16 +1,22 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-use super::{DfeReferenciado, Imposto, ImpostoDevol, ObsItem, Prod};
+use super::{DfeReferenciado, GPagAntecipado, Imposto, ImpostoDevol, ObsItem, Prod};
+use crate::base::container::Container;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Det {
     pub prod: Prod,
     pub imposto: Imposto,
     pub impostodevol: ImpostoDevol,
     pub obsitem: ObsItem,
-    pub dfereferenciado: DfeReferenciado,
+    // VC01 - container 0-99
+    pub dfereferenciado: Container<DfeReferenciado>,
+    // VD01
+    pub gpagantecipado: GPagAntecipado,
+    // V01 abaixo de impostoDevol
     infadprod: String,
+    // VB01
     vitem: f64,
 }
 

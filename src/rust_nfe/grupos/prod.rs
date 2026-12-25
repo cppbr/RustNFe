@@ -1,11 +1,11 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-use super::{Arma, Comb, DetExport, Di, GCred, Med, Rastro, VeicProd};
+use super::{Arma, Comb, DetExport, Di, GCred, IdentProd, Med, Rastro, VeicProd};
 use crate::base::container::Container;
-use crate::convnf::{IndBemMovelUsado, IndEscala, IndTot, TpCredPresIBSZFM};
+use crate::convnf::{CAtivSN, IndBemMovelUsado, IndEscala, IndTot, TpCredPresIBSZFM};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Prod {
     pub di: Container<Di>,
     pub detexport: Container<DetExport>,
@@ -15,19 +15,30 @@ pub struct Prod {
     pub arma: Container<Arma>,
     pub comb: Comb,
     pub gcred: Container<GCred>,
+    // LC01
+    pub identprod: IdentProd,
+    // pertence a tag det H01 - Número do item
     nitem: i32,
     cprod: String,
     cean: String,
     cbarra: String,
     xprod: String,
     ncm: String,
-    nve: String,
+    nve: Vec<String>,
     extipi: String,
+    // I07
+    ndpi: String,
     cfop: String,
     ucom: String,
     qcom: f64,
     vuncom: f64,
     vprod: f64,
+    vuncomliq_informado: bool,
+    // I11b
+    vuncomliq: f64,
+    vprodliq_informado: bool,
+    // I11c
+    vprodliq: f64,
     ceantrib: String,
     cbarratrib: String,
     utrib: String,
@@ -42,8 +53,12 @@ pub struct Prod {
     indescala: IndEscala,
     cnpjfab: String,
     cbenef: String,
+    // I05k
     tpcredpresibszfm: TpCredPresIBSZFM,
+    // I17c
     indbemmovelusado: IndBemMovelUsado,
+    // I17d
+    cativsn: CAtivSN,
     xped: String,
     nitemped: i32,
     nfci: String,
@@ -103,12 +118,28 @@ impl Prod {
         self.ncm = ncm.into();
     }
 
+    /// primeiro NVE informado
     pub fn nve(&self) -> &str {
+        self.nve.first().map_or("", String::as_str)
+    }
+
+    /// substitui todos pelo informado
+    pub fn set_nve(&mut self, nve: impl Into<String>) {
+        let nve = nve.into();
+        self.nve.clear();
+        self.add_nve(&nve);
+    }
+
+    pub fn listanve(&self) -> &[String] {
         &self.nve
     }
 
-    pub fn set_nve(&mut self, nve: impl Into<String>) {
-        self.nve = nve.into();
+    /// I05a - 0 a 8 ocorrências
+    pub fn add_nve(&mut self, nve: impl Into<String>) {
+        let nve = nve.into();
+        if !nve.is_empty() {
+            self.nve.push(nve);
+        }
     }
 
     pub fn extipi(&self) -> &str {
@@ -117,6 +148,14 @@ impl Prod {
 
     pub fn set_extipi(&mut self, extipi: impl Into<String>) {
         self.extipi = extipi.into();
+    }
+
+    pub fn ndpi(&self) -> &str {
+        &self.ndpi
+    }
+
+    pub fn set_ndpi(&mut self, ndpi: impl Into<String>) {
+        self.ndpi = ndpi.into();
     }
 
     pub fn cfop(&self) -> &str {
@@ -157,6 +196,33 @@ impl Prod {
 
     pub fn set_vprod(&mut self, vprod: f64) {
         self.vprod = vprod;
+    }
+
+    /// Valores sem tributos (NT 2026.008): informar os dois. O zero informado é gerado.
+    pub fn has_vuncomliq(&self) -> bool {
+        self.vuncomliq_informado
+    }
+
+    pub fn vuncomliq(&self) -> f64 {
+        self.vuncomliq
+    }
+
+    pub fn set_vuncomliq(&mut self, vuncomliq: f64) {
+        self.vuncomliq_informado = true;
+        self.vuncomliq = vuncomliq;
+    }
+
+    pub fn has_vprodliq(&self) -> bool {
+        self.vprodliq_informado
+    }
+
+    pub fn vprodliq(&self) -> f64 {
+        self.vprodliq
+    }
+
+    pub fn set_vprodliq(&mut self, vprodliq: f64) {
+        self.vprodliq_informado = true;
+        self.vprodliq = vprodliq;
     }
 
     pub fn ceantrib(&self) -> &str {
@@ -285,6 +351,14 @@ impl Prod {
 
     pub fn set_indbemmovelusado(&mut self, indbemmovelusado: IndBemMovelUsado) {
         self.indbemmovelusado = indbemmovelusado;
+    }
+
+    pub fn cativsn(&self) -> CAtivSN {
+        self.cativsn
+    }
+
+    pub fn set_cativsn(&mut self, cativsn: CAtivSN) {
+        self.cativsn = cativsn;
     }
 
     pub fn xped(&self) -> &str {

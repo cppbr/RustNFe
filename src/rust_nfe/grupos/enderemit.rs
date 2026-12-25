@@ -1,10 +1,12 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+use crate::base::utilitario::para_int;
+
+#[derive(Debug, Clone, Default)]
 pub struct EnderEmit {
     xlgr: String,
-    nro: i32,
+    nro: String,
     xcpl: String,
     xbairro: String,
     cmun: i32,
@@ -30,11 +32,19 @@ impl EnderEmit {
     }
 
     pub fn nro(&self) -> i32 {
-        self.nro
+        para_int(&self.nro)
     }
 
     pub fn set_nro(&mut self, nro: i32) {
-        self.nro = nro;
+        self.nro = nro.to_string();
+    }
+
+    pub fn nrotexto(&self) -> &str {
+        &self.nro
+    }
+
+    pub fn set_nrotexto(&mut self, nro: impl Into<String>) {
+        self.nro = nro.into();
     }
 
     pub fn xcpl(&self) -> &str {

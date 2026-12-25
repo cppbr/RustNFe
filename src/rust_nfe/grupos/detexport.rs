@@ -3,7 +3,7 @@
 
 use super::ExportInd;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct DetExport {
     pub exportind: ExportInd,
     ndraw: String,

@@ -1,9 +1,11 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
+use crate::base::utilitario::quase_zero;
 use crate::convnf::{TpEnteGov, TpOperGov};
 
-#[derive(Debug, Default)]
+/// BB01 - Grupo de Compras Governamentais (NT 2025.002)
+#[derive(Debug, Clone, Default)]
 pub struct GCompraGov {
     tpentegov: TpEnteGov,
     predutor: f64,
@@ -14,6 +16,13 @@ pub struct GCompraGov {
 impl GCompraGov {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.tpentegov == TpEnteGov::None
+            && quase_zero(self.predutor)
+            && self.tpopergov == TpOperGov::None
+            && self.refdfeant.is_empty()
     }
 
     pub fn tpentegov(&self) -> TpEnteGov {
@@ -48,7 +57,7 @@ impl GCompraGov {
         self.refdfeant = refdfeant;
     }
 
-    pub fn add_refdfeant(&mut self, valor: impl Into<String>) {
-        self.refdfeant.push(valor.into());
+    pub fn add_refdfeant(&mut self, ref_dfe_ant: impl Into<String>) {
+        self.refdfeant.push(ref_dfe_ant.into());
     }
 }

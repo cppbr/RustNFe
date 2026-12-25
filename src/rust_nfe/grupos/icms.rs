@@ -5,8 +5,11 @@ use crate::convnf::{
     CsosnICMS, CstICMS, IndDeduzDeson, ModBC, ModBCST, MotDesICMS, MotRedAdRem, Orig,
 };
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Icms {
+    vicmsprevisto_informado: bool,
+    // NB02
+    vicmsprevisto: f64,
     inddeduzdeson: IndDeduzDeson,
     orig: Orig,
     cst: CstICMS,
@@ -345,8 +348,8 @@ impl Icms {
     }
 
     pub fn set_vbcstret(&mut self, vbcstret: f64) {
-        self.vbcstret = vbcstret;
         self.icmsstret_informado = true;
+        self.vbcstret = vbcstret;
     }
 
     pub fn pst(&self) -> f64 {
@@ -354,8 +357,8 @@ impl Icms {
     }
 
     pub fn set_pst(&mut self, pst: f64) {
-        self.pst = pst;
         self.pst_informado = true;
+        self.pst = pst;
     }
 
     pub fn vicmssubstituto(&self) -> f64 {
@@ -363,8 +366,8 @@ impl Icms {
     }
 
     pub fn set_vicmssubstituto(&mut self, vicmssubstituto: f64) {
-        self.vicmssubstituto = vicmssubstituto;
         self.vicmssubstituto_informado = true;
+        self.vicmssubstituto = vicmssubstituto;
     }
 
     pub fn vicmsstret(&self) -> f64 {
@@ -372,8 +375,8 @@ impl Icms {
     }
 
     pub fn set_vicmsstret(&mut self, vicmsstret: f64) {
-        self.vicmsstret = vicmsstret;
         self.icmsstret_informado = true;
+        self.vicmsstret = vicmsstret;
     }
 
     pub fn vbcfcpstret(&self) -> f64 {
@@ -381,8 +384,8 @@ impl Icms {
     }
 
     pub fn set_vbcfcpstret(&mut self, vbcfcpstret: f64) {
-        self.vbcfcpstret = vbcfcpstret;
         self.fcpstret_informado = true;
+        self.vbcfcpstret = vbcfcpstret;
     }
 
     pub fn pfcpstret(&self) -> f64 {
@@ -390,8 +393,8 @@ impl Icms {
     }
 
     pub fn set_pfcpstret(&mut self, pfcpstret: f64) {
-        self.pfcpstret = pfcpstret;
         self.fcpstret_informado = true;
+        self.pfcpstret = pfcpstret;
     }
 
     pub fn vfcpstret(&self) -> f64 {
@@ -399,8 +402,8 @@ impl Icms {
     }
 
     pub fn set_vfcpstret(&mut self, vfcpstret: f64) {
-        self.vfcpstret = vfcpstret;
         self.fcpstret_informado = true;
+        self.vfcpstret = vfcpstret;
     }
 
     pub fn vbcstdest(&self) -> f64 {
@@ -424,8 +427,8 @@ impl Icms {
     }
 
     pub fn set_predbcefet(&mut self, predbcefet: f64) {
-        self.predbcefet = predbcefet;
         self.icmsefet_informado = true;
+        self.predbcefet = predbcefet;
     }
 
     pub fn vbcefet(&self) -> f64 {
@@ -433,8 +436,8 @@ impl Icms {
     }
 
     pub fn set_vbcefet(&mut self, vbcefet: f64) {
-        self.vbcefet = vbcefet;
         self.icmsefet_informado = true;
+        self.vbcefet = vbcefet;
     }
 
     pub fn picmsefet(&self) -> f64 {
@@ -442,8 +445,8 @@ impl Icms {
     }
 
     pub fn set_picmsefet(&mut self, picmsefet: f64) {
-        self.picmsefet = picmsefet;
         self.icmsefet_informado = true;
+        self.picmsefet = picmsefet;
     }
 
     pub fn vicmsefet(&self) -> f64 {
@@ -451,8 +454,8 @@ impl Icms {
     }
 
     pub fn set_vicmsefet(&mut self, vicmsefet: f64) {
-        self.vicmsefet = vicmsefet;
         self.icmsefet_informado = true;
+        self.vicmsefet = vicmsefet;
     }
 
     pub fn pbcop(&self) -> f64 {
@@ -559,6 +562,7 @@ impl Icms {
         self.vfcpefet_informado = true;
     }
 
+    /// Setters preservam zero explicito; clear() restaura ausencia dos opcionais.
     pub fn has_qbcmono(&self) -> bool {
         self.qbcmono_informado
     }
@@ -709,5 +713,19 @@ impl Icms {
 
     pub fn set_inddeduzdeson(&mut self, inddeduzdeson: IndDeduzDeson) {
         self.inddeduzdeson = inddeduzdeson;
+    }
+
+    /// Grupo ICMSPrevistoPagtoAntecip (NT 2026.008), sem CST nem CSOSN. O zero informado é gerado.
+    pub fn has_vicmsprevisto(&self) -> bool {
+        self.vicmsprevisto_informado
+    }
+
+    pub fn vicmsprevisto(&self) -> f64 {
+        self.vicmsprevisto
+    }
+
+    pub fn set_vicmsprevisto(&mut self, vicmsprevisto: f64) {
+        self.vicmsprevisto_informado = true;
+        self.vicmsprevisto = vicmsprevisto;
     }
 }

@@ -3,7 +3,7 @@
 
 use crate::convnf::{IndProc, TpAto};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct ProcRef {
     nproc: String,
     indproc: IndProc,

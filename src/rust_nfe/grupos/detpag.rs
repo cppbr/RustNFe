@@ -5,7 +5,7 @@ use super::Card;
 use crate::base::convdf::UF;
 use crate::convnf::{IndPag, TPag};
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Default)]
 pub struct DetPag {
     pub card: Card,
     indpag: IndPag,
@@ -17,23 +17,6 @@ pub struct DetPag {
     ufpag: UF,
     cnpjreceb: String,
     ufreceb: UF,
-}
-
-impl Default for DetPag {
-    fn default() -> Self {
-        Self {
-            card: Default::default(),
-            indpag: Default::default(),
-            tpag: Default::default(),
-            vpag: Default::default(),
-            xpag: Default::default(),
-            dpag: Default::default(),
-            cnpjpag: Default::default(),
-            ufpag: UF::None,
-            cnpjreceb: Default::default(),
-            ufreceb: UF::None,
-        }
-    }
 }
 
 impl DetPag {

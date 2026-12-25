@@ -3,7 +3,7 @@
 
 use super::{RefECF, RefNF, RefNFP};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct NFRef {
     pub refnf: RefNF,
     pub refnfp: RefNFP,

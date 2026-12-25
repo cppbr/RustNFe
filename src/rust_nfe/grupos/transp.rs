@@ -5,7 +5,7 @@ use super::{Reboque, RetTransp, Transporta, VeicTransp, Vol};
 use crate::base::container::Container;
 use crate::convnf::ModFrete;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Transp {
     pub transporta: Transporta,
     pub rettransp: RetTransp,

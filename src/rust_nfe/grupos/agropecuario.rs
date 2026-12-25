@@ -3,19 +3,7 @@
 
 use crate::base::container::Container;
 
-#[derive(Debug, Default)]
-pub struct Agropecuario {
-    pub defensivo: Container<Defensivo>,
-    pub guiatransito: GuiaTransito,
-}
-
-impl Agropecuario {
-    pub fn clear(&mut self) {
-        *self = Self::default();
-    }
-}
-
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Defensivo {
     nreceituario: String,
     cpfresptec: String,
@@ -43,7 +31,7 @@ impl Defensivo {
     }
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct GuiaTransito {
     tpguia: i32,
     ufguia: String,
@@ -54,6 +42,13 @@ pub struct GuiaTransito {
 impl GuiaTransito {
     pub fn clear(&mut self) {
         *self = Self::default();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.tpguia == 0
+            && self.ufguia.is_empty()
+            && self.serieguia.is_empty()
+            && self.nguia.is_empty()
     }
 
     pub fn tpguia(&self) -> i32 {
@@ -86,5 +81,17 @@ impl GuiaTransito {
 
     pub fn set_nguia(&mut self, nguia: impl Into<String>) {
         self.nguia = nguia.into();
+    }
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Agropecuario {
+    pub defensivo: Container<Defensivo>,
+    pub guiatransito: GuiaTransito,
+}
+
+impl Agropecuario {
+    pub fn clear(&mut self) {
+        *self = Self::default();
     }
 }

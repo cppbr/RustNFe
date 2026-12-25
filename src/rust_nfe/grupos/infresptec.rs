@@ -1,7 +1,10 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+use base64::prelude::{BASE64_STANDARD, Engine};
+use sha1::{Digest, Sha1};
+
+#[derive(Debug, Clone, Default)]
 pub struct InfRespTec {
     cnpj: String,
     xcontato: String,
@@ -69,5 +72,13 @@ impl InfRespTec {
     pub fn set_csrt(&mut self, csrt: impl Into<String>) {
         self.csrt = csrt.into();
         self.hashcsrt.clear();
+    }
+
+    pub fn hash_csrt_para_chave(&self, chave: &str) -> String {
+        if self.csrt.is_empty() {
+            return self.hashcsrt.clone();
+        }
+        let resumo = Sha1::digest(format!("{}{chave}", self.csrt));
+        BASE64_STANDARD.encode(resumo)
     }
 }

@@ -3,7 +3,7 @@
 
 use crate::convnf::IndImport;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct OrigComb {
     indimport: IndImport,
     cuforig: i32,

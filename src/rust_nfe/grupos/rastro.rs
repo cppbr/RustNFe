@@ -1,11 +1,13 @@
 // Copyright 2022 João Elson
 // SPDX-License-Identifier: Apache-2.0
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Rastro {
     nlote: String,
     qlote: f64,
+    // Formato: “AAAA-MM-DD”
     dfab: Option<String>,
+    // Formato: “AAAA-MM-DD”
     dval: Option<String>,
     cagreg: String,
 }

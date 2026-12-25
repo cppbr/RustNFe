@@ -3,7 +3,7 @@
 
 use super::{ObsCont, ObsFisco};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct ObsItem {
     pub obscont: ObsCont,
     pub obsfisco: ObsFisco,
