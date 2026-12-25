@@ -137,6 +137,7 @@ codigos! {
     PagamentoAntecipado = 6 => "06",
     PerdaEstoque = 7 => "07",
     DesenquadramentoSN = 8 => "08",
+    RetornoRecusaParcialEntrega = 9 => "09",
 }
 
 codigos! {
@@ -184,6 +185,8 @@ codigos! {
     IndBemMovelUsado, ind_bem_movel_usado_to_str, str_to_ind_bem_movel_usado, None;
     None = -1 => "",
     BemMovelUsado = 1 => "1",
+    VendaBemCapital = 2 => "2",
+    RevendaBemCapital = 3 => "3",
 }
 
 codigos! {
@@ -232,6 +235,7 @@ codigos! {
     AvulsaFisco = 1 => "1",
     AvulsaContribuinte = 2 => "2",
     ContribuinteAplicativoFisco = 3 => "3",
+    ProvedorAssinaturaAutorizacao = 4 => "4",
 }
 
 codigos! {
@@ -570,7 +574,7 @@ codigos! {
     Cheque = 2 => "02",
     CartaoCredito = 3 => "03",
     CartaoDebito = 4 => "04",
-    CreditoLoja = 5 => "05",
+    Crediario = 5 => "05",
     ValeAlimentacao = 10 => "10",
     ValeRefeicao = 11 => "11",
     ValePresente = 12 => "12",
@@ -578,12 +582,22 @@ codigos! {
     DuplicataMercanti = 14 => "14",
     BoletoBancario = 15 => "15",
     DepositoBancario = 16 => "16",
-    Pix = 17 => "17",
+    PixDinamico = 17 => "17",
     TranferenciaBancaria = 18 => "18",
     ProgramaFidelidade = 19 => "19",
     SemPagamento = 90 => "90",
     PagamentoPosterior = 91 => "91",
     Outros = 99 => "99",
+    PixEstatico = 20 => "20",
+    CreditoEmLoja = 21 => "21",
+    PagamentoEletronicoNaoInformado = 22 => "22",
+    PixAutomatico = 23 => "23",
+    TefBookTransfer = 24 => "24",
+}
+
+impl TPag {
+    pub const CREDITO_LOJA: Self = Self::Crediario;
+    pub const PIX: Self = Self::PixDinamico;
 }
 
 codigos! {
@@ -695,6 +709,58 @@ codigos! {
     CreditoAtividadeAdquirente = 211150 => "211150",
     ManifestacaoTransferenciaIBS = 212110 => "212110",
     ManifestacaoTransferenciaCBS = 212120 => "212120",
+    DeclaracaoBemNaoInternalizado = 112124 => "112124",
+    InformacaoPagamentoAntecipado = 112160 => "112160",
+    EstornoCreditoPresumidoNota = 211114 => "211114",
+    EstornoCreditoPresumidoEvento = 211118 => "211118",
+    CreditoCBSDevolucao = 211122 => "211122",
+    AceiteCredito = 211134 => "211134",
+    EstornoCreditoCombustivel = 211144 => "211144",
+    EstornoCreditoAtividadeSolicitacao = 211154 => "211154",
+    EstornoCreditoAtividadeAutomatico = 211158 => "211158",
+    DeclaracaoIBSAreaIncentivada = 211170 => "211170",
+    ParticipacaoConsorcio = 211180 => "211180",
+    EstornoCreditoGenerico = 211190 => "211190",
+    TributacaoSimplesNacional = 412140 => "412140",
+    ApresentacaoDesembaraco = 412150 => "412150",
+    ConclusaoDesembaraco = 412154 => "412154",
+    FiscoManifestacaoTransferenciaIBS = 412120 => "412120",
+    FiscoManifestacaoTransferenciaCBS = 412130 => "412130",
+    AlertaSimulacaoOperacaoEmitente = 400100 => "400100",
+    CancelAlertaSimulacaoOperacaoEmitente = 400101 => "400101",
+    AlertaSimulacaoOperacaoEmitenteInex = 400104 => "400104",
+    CancelAlertaSimulacaoOperacaoEmitenteInex = 400105 => "400105",
+    AlertaMercadoriaSemOrigem = 400120 => "400120",
+    CancelAlertaMercadoriaSemOrigem = 400121 => "400121",
+    DocumentoFiscalInidoneo = 400200 => "400200",
+    CancelDocumentoFiscalInidoneo = 400201 => "400201",
+    VistoEletronicoFisco = 400300 => "400300",
+    CancelVistoEletronicoFisco = 400301 => "400301",
+    AlertaSimulacaoOperacaoDest = 500100 => "500100",
+    CancelAlertaSimulacaoOperacaoDest = 500101 => "500101",
+    AlertaSimulacaoOperacaoDestInex = 500104 => "500104",
+    CancelAlertaSimulacaoOperacaoDestInex = 500105 => "500105",
+    NFeReferenciada = 410300 => "410300",
+    RegistroPassagemNFe = 610500 => "610500",
+    CancelRegistroPassagemNFe = 610501 => "610501",
+    RegistroPassagemMDFe = 610510 => "610510",
+    CancelRegistroPassagemMDFe = 610511 => "610511",
+    RegistroPassagemMDFeCTe = 610514 => "610514",
+    CancelRegistroPassagemMDFeCTe = 610515 => "610515",
+    RegistroPassagemNFeBRId = 610550 => "610550",
+    RegistroPassagemAutomaticoMDFe = 610552 => "610552",
+    RegistroPassagemAutomaticoMDFeCTe = 610554 => "610554",
+    ComprovanteEntregaCTe = 610130 => "610130",
+    CancelComprovanteEntregaCTe = 610131 => "610131",
+    CTeAutorizado = 610600 => "610600",
+    CTeCancelado = 610601 => "610601",
+    MDFeAutorizado = 610610 => "610610",
+    MDFeCancelado = 610611 => "610611",
+    MDFeAutorizadoCTe = 610614 => "610614",
+    CancelMDFeAutorizadoCTe = 610615 => "610615",
+    AverbacaoExportacao = 790700 => "790700",
+    VistoriaSUFRAMA = 990900 => "990900",
+    InternalizacaoSUFRAMA = 990910 => "990910",
 }
 
 codigos! {
@@ -737,6 +803,98 @@ codigos! {
     RecusaRecebedor = 2 => "2",
     EnderecoInexistente = 3 => "3",
     Outros = 4 => "4",
+}
+
+// Tipo de operação da contranota de produtor rural (`cIndOpCN`).
+codigos! {
+    CIndOpCN, c_ind_op_cn_to_str, str_to_c_ind_op_cn, None;
+    None = -1 => "",
+    ContranotaFixacao = 1 => "1",
+    ContranotaSimples = 2 => "2",
+    EntradaComplementar = 3 => "3",
+    EntradaSemNotaProdutor = 4 => "4",
+    EntradaNotaProdutorPosterior = 5 => "5",
+}
+
+// Tipo da identificação do produto (`tpIdentProd`).
+codigos! {
+    TpIdentProd, tp_ident_prod_to_str, str_to_tp_ident_prod, None;
+    None = -1 => "",
+    RENAVAM = 1 => "01",
+    TiePrpm = 2 => "02",
+    RAB = 3 => "03",
+    IMEI = 4 => "04",
+    NumeroSerie = 5 => "05",
+    NumeracaoFabricante = 90 => "90",
+    OutraFormaComprovacao = 91 => "91",
+    SemControle = 99 => "99",
+}
+
+// Identificador de veículo automotor (`indAutomotor`).
+codigos! {
+    IndAutomotor, ind_automotor_to_str, str_to_ind_automotor, None;
+    None = -1 => "",
+    Nao = 0 => "0",
+    Sim = 1 => "1",
+}
+
+// Fornecimento na situação do art. 408 da LC 214/25 (`indTransicao408`).
+codigos! {
+    IndTransicao408, ind_transicao408_to_str, str_to_ind_transicao408, None;
+    None = -1 => "",
+    Sim = 1 => "1",
+}
+
+// Tributo a estornar do DF-e referenciado na perda em estoque (`indRefPerda`).
+codigos! {
+    IndRefPerda, ind_ref_perda_to_str, str_to_ind_ref_perda, None;
+    None = -1 => "",
+    IBSCBS = 1 => "1",
+    ICMS = 2 => "2",
+    IBSCBSeICMS = 3 => "3",
+}
+
+// Código de atividade do Simples Nacional (`cAtivSN`).
+codigos! {
+    CAtivSN, c_ativ_sn_to_str, str_to_c_ativ_sn, None;
+    None = -1 => "",
+    RevendaIndustrializacaoAnexoI = 1 => "01",
+    BensMateriaisSemICMSAnexoI = 2 => "02",
+    IndustrializacaoZFMAnexoII = 3 => "03",
+    BensMateriaisZFMSemICMSAnexoII = 4 => "04",
+    OperacaoNaoTributavel = 90 => "90",
+}
+
+// Tipo de regime de apuração do IBS e da CBS (`tpRegimeIBSCBS`).
+codigos! {
+    TpRegimeIBSCBS, tp_regime_ibscbs_to_str, str_to_tp_regime_ibscbs, None;
+    None = -1 => "",
+    SimplesRegimeRegular = 1 => "1",
+    PendenteSimplesNacional = 2 => "2",
+    PendenteSimplesExcesso = 3 => "3",
+    PendenteSimplesRegimeRegular = 4 => "4",
+}
+
+// Motivo do estorno de crédito do evento 211190 (`cMotivo`).
+codigos! {
+    CMotivoEstorno, c_motivo_estorno_to_str, str_to_c_motivo_estorno, None;
+    None = -1 => "",
+    ValorMaiorSemNotaReducao = 1 => "1",
+    DestinatarioErrado = 2 => "2",
+    Outros = 9 => "9",
+}
+
+// Tipo de receita bruta do Simples Nacional do evento 412140 (`tpRBSN`).
+codigos! {
+    TpRBSN, tp_rbsn_to_str, str_to_tp_rbsn, None;
+    None = -1 => "",
+    NaoReceitaBruta = 0 => "0",
+    Interna = 1 => "1",
+    InternaSemCalculo = 2 => "2",
+    ExportacaoDireta = 3 => "3",
+    ExportacaoIndireta = 4 => "4",
+    InternaExportacao = 5 => "5",
+    FornecimentoIncompativel = 9 => "9",
 }
 
 pub const fn web_services_nf_to_metodo(servico: WebServicesNF) -> &'static str {
@@ -806,6 +964,34 @@ pub const fn descricao_evento_rtc(tipo: TpEvento) -> &'static str {
         TpEvento::ManifestacaoTransferenciaCBS => {
             "Manifestação sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão"
         }
+        TpEvento::DeclaracaoBemNaoInternalizado => {
+            "Declaração de tributo de bem não internalizado em área incentivada"
+        }
+        TpEvento::InformacaoPagamentoAntecipado => "Informação de Pagamento Antecipado",
+        TpEvento::EstornoCreditoPresumidoNota => {
+            "Solicitação de Estorno de Crédito presumido apropriado via nota"
+        }
+        TpEvento::EstornoCreditoPresumidoEvento => {
+            "Solicitação de Estorno de Crédito presumido apropriado via evento"
+        }
+        TpEvento::CreditoCBSDevolucao => {
+            "Solicitação de Apropriação de Crédito de CBS relativo a bens recebidos em devolução de vendas anteriores a janeiro/2027"
+        }
+        TpEvento::AceiteCredito => "Aceite de crédito na apuração por emissão de nota de débito",
+        TpEvento::EstornoCreditoCombustivel => {
+            "Solicitação de Estorno de Apropriação de Crédito de Combustível"
+        }
+        TpEvento::EstornoCreditoAtividadeSolicitacao => {
+            "Solicitação de Estorno de Crédito para bens e serviços que dependem de atividade do adquirente (apropriado por solicitação)"
+        }
+        TpEvento::EstornoCreditoAtividadeAutomatico => {
+            "Solicitação de Estorno de Crédito para bens e serviços que dependem de atividade do adquirente (apropriado automaticamente)"
+        }
+        TpEvento::DeclaracaoIBSAreaIncentivada => {
+            "Declaração de IBS incidente sobre entrada de bem em área incentivada"
+        }
+        TpEvento::ParticipacaoConsorcio => "Percentuais de participação na aquisição de consórcio",
+        TpEvento::EstornoCreditoGenerico => "Solicitação de Estorno de Crédito (Genérico)",
         _ => "",
     }
 }
@@ -837,35 +1023,37 @@ pub const fn usa_autorizador_da_nota(tipo: TpEvento, tipo_evento_aut: TpEvento) 
             && matches!(tipo_evento_aut, TpEvento::VinculacaoPagamento))
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct LayoutItensRTC {
-    pub grupo: &'static str,
-    pub quantidade: Option<&'static str>,
-    pub unidade: Option<&'static str>,
+/// Eventos da RTC gerados somente pelo Fisco: a biblioteca lê, mas não gera nem envia.
+pub const fn evento_rtc_fisco(tipo: TpEvento) -> bool {
+    matches!(
+        tipo,
+        TpEvento::TributacaoSimplesNacional
+            | TpEvento::ApresentacaoDesembaraco
+            | TpEvento::ConclusaoDesembaraco
+    )
 }
 
-pub const fn layout_itens_rtc(tipo: TpEvento) -> Option<LayoutItensRTC> {
-    let (grupo, quantidade, unidade) = match tipo {
-        TpEvento::ImportacaoSemIsencao => ("gConsumo", Some("qtde"), Some("unidade")),
-        TpEvento::PerecimentoFornecedor | TpEvento::PerecimentoAdquirente => {
-            ("gPerecimento", Some("qPerecimento"), Some("uPerecimento"))
-        }
-        TpEvento::FornecimentoNaoRealizado => (
-            "gItemNaoFornecido",
-            Some("qNaoFornecida"),
-            Some("uNaoFornecida"),
-        ),
-        TpEvento::ImobilizacaoItem => ("gImobilizacao", Some("qImobilizado"), Some("uImobilizado")),
-        TpEvento::CreditoCombustivel => ("gConsumoComb", Some("qComb"), Some("uComb")),
-        TpEvento::CreditoAtividadeAdquirente => ("gCredito", None, None),
-        _ => return None,
-    };
+/// Eventos do Fisco e propagados pelo Ambiente Nacional, só identificados na leitura.
+pub const fn evento_somente_leitura(tipo: TpEvento) -> bool {
+    matches!(
+        tipo,
+        TpEvento::FiscoManifestacaoTransferenciaIBS
+            | TpEvento::FiscoManifestacaoTransferenciaCBS
+            | TpEvento::NFeReferenciada
+    ) || matches!(
+        tipo as i32,
+        400100..=400301 | 500100..=500105 | 610130..=610615 | 790700 | 990900 | 990910
+    )
+}
 
-    Some(LayoutItensRTC {
-        grupo,
-        quantidade,
-        unidade,
-    })
+/// A chave é de NF-e fora da faixa de série 890-919, única situação em que o emitente pode
+/// ser contribuinte exclusivo do IBS/CBS (NT 2026.007).
+pub fn chave_admite_contrib_exclusivo_ibscbs(chave: &str) -> bool {
+    if chave.len() != 44 || chave.get(20..22) != Some("55") {
+        return false;
+    }
+    let serie = chave.get(22..25).and_then(|s| s.parse().ok()).unwrap_or(0);
+    !(890..=919).contains(&serie)
 }
 
 #[cfg(test)]
